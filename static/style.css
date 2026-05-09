@@ -1,0 +1,90 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+
+/* Navbar */
+.navbar { background: #1a1a2e; color: #fff; padding: 14px 30px;
+  display: flex; align-items: center; gap: 20px; }
+.brand { font-size: 1.3rem; font-weight: 700; flex: 1; }
+
+/* Container */
+.container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+/* Alerts */
+.alert { padding: 10px 16px; border-radius: 6px; margin-bottom: 16px; }
+.alert-success { background: #d4edda; color: #155724; }
+.alert-danger  { background: #f8d7da; color: #721c24; }
+
+/* Auth box */
+.auth-box { max-width: 400px; margin: 60px auto; background: #fff;
+  padding: 36px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+.auth-box h2 { margin-bottom: 20px; }
+.auth-box input { width: 100%; padding: 10px 14px; margin-bottom: 14px;
+  border: 1px solid #ddd; border-radius: 8px; font-size: .95rem; }
+.auth-box p { margin-top: 14px; font-size: .9rem; }
+
+/* Buttons */
+.btn { background: #4f46e5; color: #fff; border: none; padding: 10px 20px;
+  border-radius: 8px; cursor: pointer; font-size: .9rem; }
+.btn:hover { background: #4338ca; }
+.btn-sm { padding: 6px 14px; font-size: .85rem; }
+.btn-danger { background: #dc3545; }
+.btn-danger:hover { background: #c82333; }
+
+/* Analytics */
+.analytics { background: #fff; padding: 24px; border-radius: 12px;
+  margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.analytics h2 { margin-bottom: 16px; }
+.stats-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+.stat-card { flex: 1; min-width: 110px; background: #f8f9ff; border-radius: 10px;
+  padding: 16px; text-align: center; border-left: 4px solid #4f46e5; }
+.stat-card h3 { font-size: 1.8rem; color: #4f46e5; }
+.stat-card p { font-size: .8rem; color: #666; margin-top: 4px; }
+.stat-card.completed { border-color: #28a745; }
+.stat-card.completed h3 { color: #28a745; }
+.stat-card.pending { border-color: #ffc107; }
+.stat-card.pending h3 { color: #e0a800; }
+.stat-card.progress { border-color: #17a2b8; }
+.stat-card.progress h3 { color: #17a2b8; }
+.stat-card.pct { border-color: #6f42c1; }
+.stat-card.pct h3 { color: #6f42c1; }
+
+/* Add task form */
+.add-task { background: #fff; padding: 24px; border-radius: 12px;
+  margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.add-task h2 { margin-bottom: 16px; }
+.task-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.task-form input, .task-form select {
+  padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px;
+  font-size: .9rem; flex: 1; min-width: 130px; }
+
+/* Task list */
+.task-list { background: #fff; padding: 24px; border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.task-list h2 { margin-bottom: 16px; }
+.task-card { background: #fafafa; border-radius: 10px; padding: 16px;
+  margin-bottom: 12px; border-left: 4px solid #ccc; }
+.task-card.priority-high   { border-color: #dc3545; }
+.task-card.priority-medium { border-color: #ffc107; }
+.task-card.priority-low    { border-color: #28a745; }
+.task-header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.task-header strong { flex: 1; font-size: 1rem; }
+.task-desc { color: #555; font-size: .9rem; margin-bottom: 6px; }
+.task-actions { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+.task-actions select { padding: 6px 10px; border-radius: 6px; border: 1px solid #ddd; }
+
+/* Badges */
+.badge { font-size: .75rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.badge-completed   { background: #d4edda; color: #155724; }
+.badge-pending     { background: #fff3cd; color: #856404; }
+.badge-in_progress { background: #d1ecf1; color: #0c5460; }
+.badge-high   { background: #f8d7da; color: #721c24; }
+.badge-medium { background: #fff3cd; color: #856404; }
+.badge-low    { background: #d4edda; color: #155724; }
+
+/* WebSocket banner */
+.ws-banner { position: fixed; top: 20px; right: 20px; background: #4f46e5;
+  color: #fff; padding: 12px 20px; border-radius: 8px;
+  font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.2); z-index: 999; }
+.hidden { display: none; }
+
+.empty { color: #999; font-style: italic; }

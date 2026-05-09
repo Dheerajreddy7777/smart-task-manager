@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Analytics Summary -->
+<section class="analytics">
+  <h2>📊 Analytics</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>{{ analytics.total }}</h3><p>Total Tasks</p>
+    </div>
+    <div class="stat-card completed">
+      <h3>{{ analytics.completed }}</h3><p>Completed</p>
+    </div>
+    <div class="stat-card pending">
+      <h3>{{ analytics.pending }}</h3><p>Pending</p>
+    </div>
+    <div class="stat-card progress">
+      <h3>{{ analytics.in_progress }}</h3><p>In Progress</p>
+    </div>
+    <div class="stat-card pct">
+      <h3>{{ analytics.completion_pct }}%</h3><p>Completion Rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- Add Task Form -->
+<section class="add-task">
+  <h2>➕ Add Task</h2>
+  <div class="task-form">
+    <input id="t-title" type="text" placeholder="Title" required/>
+    <input id="t-desc" type="text" placeholder="Description"/>
+    <select id="t-priority">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+    <select id="t-status">
+      <option value="pending" selected>Pending</option>
+      <option value="in_progress">In Progress</option>
+      <option value="completed">Completed</option>
+    </select>
+    <button class="btn" onclick="addTask()">Add Task</button>
+  </div>
+</section>
+
+<!-- WebSocket notification banner -->
+<div id="ws-banner" class="ws-banner hidden"></div>
+
+<!-- Task List -->
+<section class="task-list">
+  <h2>📋 My Tasks</h2>
+  <div id="tasks-container">
+    {% for task in tasks %}
+    <div class="task-card priority-{{ task.priority }}" id="task-{{ task.id }}">
+      <div class="task-header">
+        <strong>{{ task.title }}</strong>
+        <span class="badge badge-{{ task.status }}">{{ task.status.replace('_',' ') }}</span>
+        <span class="badge badge-{{ task.priority }}">{{ task.priority }}</span>
+      </div>
+      <p class="task-desc">{{ task.description }}</p>
+      <small>📅 {{ task.created_date }}</small>
+      <div class="task-actions">
+        <select onchange="updateStatus({{ task.id }}, this.value)">
+          <option value="pending" {% if task.status=='pending' %}selected{% endif %}>Pending</option>
+          <option value="in_progress" {% if task.status=='in_progress' %}selected{% endif %}>In Progress</option>
+          <option value="completed" {% if task.status=='completed' %}selected{% endif %}>Completed</option>
+        </select>
+        <button class="btn btn-danger" onclick="deleteTask({{ task.id }})">Delete</button>
+      </div>
+    </div>
+    {% else %}
+    <p class="empty">No tasks yet. Add one above!</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const socket = io();
+
+socket.on('connected', d => console.log(d.message));
+
+socket.on('task_update', data => {
+  showBanner(`Task ${data.action}!`);
+  setTimeout(() => location.reload(), 1200);
+});
+
+function showBanner(msg) {
+  const b = document.getElementById('ws-banner');
+  b.textContent = '🔔 ' + msg;
+  b.classList.remove('hidden');
+  setTimeout(() => b.classList.add('hidden'), 2000);
+}
+
+async function addTask() {
+  const title = document.getElementById('t-title').value.trim();
+  if (!title) { alert('Title is required'); return; }
+  await fetch('/api/tasks', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      title,
+      description: document.getElementById('t-desc').value,
+      priority:    document.getElementById('t-priority').value,
+      status:      document.getElementById('t-status').value
+    })
+  });
+}
+
+async function updateStatus(id, status) {
+  await fetch(`/api/tasks/${id}`, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ status })
+  });
+}
+
+async function deleteTask(id) {
+  if (!confirm('Delete this task?')) return;
+  await fetch(`/api/tasks/${id}`, { method: 'DELETE' });
+}
+</script>
+{% endblock %}
